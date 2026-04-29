@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudhanva Savyasachi S</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f5f5f7;
+  --bg2: #ffffff;
+  --bg3: #eef2f7;
+  --line: #e2e8f0;
+  --line2: #cbd5e1;
+  --text: #1a1a2e;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --accent-mid: #bfdbfe;
+  --accent2: rgba(37,99,235,0.07);
+  --mono: 'DM Mono', monospace;
+  --sans: 'Syne', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 4rem; height: 60px;
+  background: rgba(245,245,247,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-logo { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.05em; cursor: pointer; font-weight: 500; }
+.nav-tabs { display: flex; gap: 0; list-style: none; }
+.nav-tab {
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 0 1.25rem; height: 60px;
+  display: flex; align-items: center; cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s; user-select: none;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.nav-mobile-btn { display: none; background: none; border: none; color: var(--muted); font-size: 1.3rem; cursor: pointer; padding: 0.5rem; }
+
+/* ── PAGE SYSTEM ── */
+.page { display: none; min-height: 100vh; padding-top: 60px; }
+.page.active { display: block; }
+
+/* ── SHARED ── */
+.wrap { max-width: 1100px; margin: 0 auto; padding: 5rem 4rem; }
+.page-header { margin-bottom: 3.5rem; }
+.page-eyebrow { font-family: var(--mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.75rem; font-weight: 500; }
+.page-title { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; padding: 0.6rem 1.25rem;
+  border: 1px solid var(--line2); border-radius: 3px;
+  color: var(--muted); background: var(--bg2);
+  transition: all 0.2s; cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 500; }
+.btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+
+/* ── HOME HERO ── */
+.home-hero {
+  min-height: calc(100vh - 60px);
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: 4rem;
+  padding: 5rem 4rem; position: relative;
+}
+.home-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 70% 80% at 0% 50%, black 20%, transparent 80%);
+  pointer-events: none;
+}
+.home-left { position: relative; }
+.home-tag { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.25rem; font-weight: 500; }
+.home-name { font-size: clamp(2.8rem, 5vw, 5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 1.25rem; color: var(--text); }
+.home-name span { color: var(--accent); }
+.home-tagline { font-size: 1rem; color: var(--muted); line-height: 1.75; margin-bottom: 2rem; max-width: 460px; }
+.home-tagline strong { color: var(--text); font-weight: 600; }
+.home-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.home-stats { display: flex; gap: 2.5rem; }
+.stat-num { font-family: var(--mono); font-size: 1.6rem; color: var(--accent); line-height: 1; font-weight: 500; }
+.stat-label { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem; }
+.home-right { display: flex; flex-direction: column; gap: 1.25rem; }
+.info-card {
+  background: var(--bg2); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent); border-radius: 3px;
+  padding: 1.1rem 1.4rem;
+}
+.info-card-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.3rem; font-weight: 500; }
+.info-card-val { font-size: 0.88rem; color: var(--text); font-weight: 500; }
+.info-card-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
+
+/* ── HOME ABOUT ── */
+.home-about { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 4rem; }
+.home-about-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
+.home-about-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); padding-top: 0.25rem; font-weight: 500; }
+.home-about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
+.home-about-text p strong { color: var(--text); font-weight: 600; }
+.home-about-text p:last-child { margin-bottom: 0; }
+
+/* ── COURSES ── */
+.home-courses { padding: 4rem; }
+.home-courses-inner { max-width: 1100px; margin: 0 auto; }
+.courses-title { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 1.5rem; font-weight: 500; }
+.courses-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.course-card {
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 3px;
+  padding: 1.1rem 1.35rem; display: flex; align-items: flex-start; gap: 1rem;
+  transition: border-color 0.2s;
+}
+.course-card:hover { border-color: var(--accent-mid); }
+.course-num { font-family: var(--mono); font-size: 11px; color: var(--accent); min-width: 24px; padding-top: 2px; font-weight: 500; }
+.course-name { font-size: 0.88rem; color: var(--text); line-height: 1.5; font-weight: 500; }
+.course-platform { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 0.2rem; }
+
+/* ── SKILLS STRIP ── */
+.home-skills-strip { padding: 0 4rem 4rem; }
+.home-skills-strip-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
+.skill-row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.skill-row-label { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; min-width: 130px; }
+.tag { font-family: var(--mono); font-size: 11px; padding: 0.28rem 0.65rem; background: var(--bg3); border: 1px solid var(--line); border-radius: 3px; color: var(--muted); }
+.tag.hi { color: var(--accent); border-color: var(--accent-mid); background: var(--accent-light); font-weight: 500; }
+
+/* ── PROJECTS ── */
+.projects-filter { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.filter-btn {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 3px;
+  background: var(--bg2); color: var(--muted); cursor: pointer; transition: all 0.2s;
+}
+.filter-btn:hover { color: var(--text); border-color: var(--line2); }
+.filter-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-light); font-weight: 500; }
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.proj-card {
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 3px;
+  padding: 1.75rem; text-decoration: none; color: inherit;
+  display: block; transition: all 0.2s; position: relative; overflow: hidden;
+}
+.proj-card::after { content: '↗'; position: absolute; top: 1.25rem; right: 1.25rem; font-size: 0.9rem; color: var(--muted); transition: color 0.2s, transform 0.2s; }
+.proj-card:hover { border-color: var(--accent-mid); background: var(--accent-light); }
+.proj-card:hover::after { color: var(--accent); transform: translate(2px,-2px); }
+.proj-tags-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.proj-cat { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; }
+.proj-tech-tag { font-family: var(--mono); font-size: 10px; color: var(--muted); padding: 0.15rem 0.5rem; border: 1px solid var(--line); border-radius: 3px; background: var(--bg3); }
+.proj-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; padding-right: 2rem; line-height: 1.3; color: var(--text); }
+.proj-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.65; }
+.proj-desc strong { color: var(--text); font-weight: 600; }
+.proj-date { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 0.75rem; }
+.proj-card[data-cat="recsys"] .proj-cat { color: #0891b2; }
+.proj-card[data-cat="nlp"] .proj-cat { color: #7c3aed; }
+.proj-card[data-cat="cv"] .proj-cat { color: #d97706; }
+.proj-card[data-cat="ml"] .proj-cat { color: #2563eb; }
+.proj-card[data-cat="geophysics"] .proj-cat { color: #db2777; }
+.proj-card.hidden { display: none; }
+
+/* ── BLOGS ── */
+.blogs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.blog-card {
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 3px;
+  padding: 1.75rem; text-decoration: none; color: inherit;
+  display: block; transition: all 0.2s; position: relative;
+}
+.blog-card::after { content: '↗'; position: absolute; top: 1.25rem; right: 1.25rem; font-size: 0.9rem; color: var(--muted); transition: color 0.2s, transform 0.2s; }
+.blog-card:hover { border-color: var(--accent-mid); background: var(--accent-light); }
+.blog-card:hover::after { color: var(--accent); transform: translate(2px,-2px); }
+.blog-platform { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.6rem; font-weight: 500; }
+.blog-title { font-size: 1rem; font-weight: 700; line-height: 1.4; padding-right: 2rem; margin-bottom: 0.5rem; color: var(--text); }
+.blog-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+
+/* ── CERTIFICATIONS ── */
+.certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.cert-card {
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 3px;
+  padding: 1.5rem; text-decoration: none; color: inherit; display: block;
+  transition: all 0.2s; position: relative; overflow: hidden;
+}
+.cert-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-mid)); }
+.cert-card:hover { border-color: var(--accent-mid); background: var(--accent-light); }
+.cert-icon { font-size: 1.4rem; color: var(--accent); margin-bottom: 0.75rem; }
+.cert-name { font-size: 0.9rem; font-weight: 700; line-height: 1.4; margin-bottom: 0.35rem; color: var(--text); }
+.cert-issuer { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-bottom: 0.75rem; }
+.cert-link-label { font-family: var(--mono); font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+
+/* ── RESUME ── */
+.resume-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.resume-bio { color: var(--muted); font-size: 0.92rem; line-height: 1.8; margin-bottom: 2rem; }
+.resume-bio strong { color: var(--text); font-weight: 600; }
+.resume-download {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; padding: 0.85rem 1.75rem;
+  background: var(--accent); color: #fff; border: 1px solid var(--accent);
+  border-radius: 3px; font-weight: 500; transition: all 0.2s; margin-bottom: 2rem; width: fit-content;
+}
+.resume-download:hover { background: #1d4ed8; border-color: #1d4ed8; }
+.resume-section-title { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 1rem; margin-top: 1.75rem; font-weight: 500; }
+.resume-section-title:first-child { margin-top: 0; }
+.resume-right { display: flex; flex-direction: column; gap: 1rem; }
+.contact-link-card {
+  display: flex; align-items: center; gap: 1rem;
+  text-decoration: none; color: var(--muted);
+  font-family: var(--mono); font-size: 12px;
+  padding: 0.9rem 1.25rem;
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 3px;
+  transition: all 0.2s;
+}
+.contact-link-card:hover { color: var(--accent); border-color: var(--accent-mid); background: var(--accent-light); }
+.clc-icon { font-size: 1rem; min-width: 22px; color: var(--accent); }
+.clc-text { flex: 1; }
+.clc-arrow { color: var(--line2); transition: color 0.2s; }
+.contact-link-card:hover .clc-arrow { color: var(--accent); }
+.ach-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.ach-item {
+  display: flex; align-items: flex-start; gap: 1rem;
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 3px;
+  padding: 1rem 1.25rem;
+}
+.ach-badge { font-family: var(--mono); font-size: 0.9rem; color: var(--accent); min-width: 44px; font-weight: 500; }
+.ach-text { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+.ach-text strong { color: var(--text); font-weight: 600; }
+
+/* ── BOOKS ── */
+.books-page-note { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 2.5rem; display: flex; align-items: center; gap: 0.6rem; }
+.info-btn { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--accent-mid); font-family: var(--mono); font-size: 10px; color: var(--accent); cursor: default; position: relative; flex-shrink: 0; font-weight: 500; }
+.info-btn:hover .info-tooltip { display: block; }
+.info-tooltip { display: none; position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); background: var(--text); border: 1px solid var(--line2); border-radius: 3px; padding: 0.5rem 0.75rem; font-family: var(--mono); font-size: 11px; color: #fff; white-space: nowrap; z-index: 10; pointer-events: none; }
+.info-tooltip::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--text); }
+.books-category { margin-bottom: 3rem; }
+.books-category-title { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); font-weight: 500; }
+.books-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.book-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 3px; padding: 1.5rem; transition: all 0.2s; }
+.book-card:hover { border-color: var(--accent-mid); background: var(--accent-light); }
+.book-title { font-size: 0.92rem; font-weight: 700; line-height: 1.4; margin-bottom: 0.25rem; color: var(--text); }
+.book-author { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-bottom: 0.75rem; }
+.book-stars { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.stars { color: #f59e0b; font-size: 13px; letter-spacing: 1px; }
+.stars-num { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.book-review { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+.book-review strong { color: var(--text); font-weight: 600; }
+
+/* ── FOOTER ── */
+.site-footer { border-top: 1px solid var(--line); padding: 1.75rem 4rem; display: flex; justify-content: space-between; align-items: center; background: var(--bg2); }
+.site-footer p { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── MOBILE NAV ── */
+.mobile-nav { display: none; position: fixed; top: 60px; left: 0; right: 0; bottom: 0; background: rgba(245,245,247,0.98); z-index: 150; flex-direction: column; padding: 2rem; gap: 0.5rem; }
+.mobile-nav.open { display: flex; }
+.mobile-nav-tab { font-family: var(--mono); font-size: 14px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); padding: 1rem; border: 1px solid var(--line); border-radius: 3px; cursor: pointer; transition: all 0.2s; background: var(--bg2); text-align: left; }
+.mobile-nav-tab:hover, .mobile-nav-tab.active { color: var(--accent); border-color: var(--accent-mid); background: var(--accent-light); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  .nav-tabs { display: none; }
+  .nav-mobile-btn { display: block; }
+  .home-hero { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 2.5rem; min-height: auto; }
+  .home-about, .home-courses, .home-skills-strip { padding: 2.5rem 2rem; }
+  .home-about-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .courses-grid { grid-template-columns: 1fr; }
+  .wrap { padding: 3rem 2rem; }
+  .projects-grid, .blogs-grid { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: 1fr 1fr; }
+  .resume-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .site-footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  .home-stats { gap: 1.5rem; }
+  .books-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .certs-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">sudhanva.dev</div>
+  <ul class="nav-tabs">
+    <li class="nav-tab active" onclick="showPage('home')">Home</li>
+    <li class="nav-tab" onclick="showPage('projects')">Projects</li>
+    <li class="nav-tab" onclick="showPage('blogs')">Blogs</li>
+    <li class="nav-tab" onclick="showPage('certifications')">Certifications</li>
+    <li class="nav-tab" onclick="showPage('books')">Books</li>
+    <li class="nav-tab" onclick="showPage('resume')">Resume</li>
+  </ul>
+  <button class="nav-mobile-btn" onclick="toggleMobileNav()">☰</button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-tab active" onclick="showPage('home');toggleMobileNav()">Home</button>
+  <button class="mobile-nav-tab" onclick="showPage('projects');toggleMobileNav()">Projects</button>
+  <button class="mobile-nav-tab" onclick="showPage('blogs');toggleMobileNav()">Blogs</button>
+  <button class="mobile-nav-tab" onclick="showPage('certifications');toggleMobileNav()">Certifications</button>
+  <button class="mobile-nav-tab" onclick="showPage('books');toggleMobileNav()">Books</button>
+  <button class="mobile-nav-tab" onclick="showPage('resume');toggleMobileNav()">Resume</button>
+</div>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div class="page active" id="page-home">
+  <div class="home-hero">
+    <div class="home-grid"></div>
+    <div class="home-left">
+      <p class="home-tag">Final Year · IIT Roorkee </p>
+      <h1 class="home-name">Sudhanva<br>Savyasachi <span>S.</span></h1>
+      <p class="home-tagline">
+        Final year Integrated M.Tech student at <strong>IIT Roorkee</strong>, incoming Data Scientist at <strong>Meesho</strong>. Deeply interested in <strong>recommender systems</strong>, LLMs, ranking, NLP, and the mathematics behind it all.
+      </p>
+      <div class="home-btns">
+        <a href="https://github.com/Sudhanva24" target="_blank" class="btn">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/sudhanva-savyasachi-s-996b05237/" target="_blank" class="btn">LinkedIn ↗</a>
+        <a href="https://medium.com/@sudhanvaiitr" target="_blank" class="btn">Medium ↗</a>
+        <a href="https://x.com/Sudhanva2424" target="_blank" class="btn">X / Twitter ↗</a>
+      </div>
+    </div>
+    <div class="home-right">
+      <div class="info-card">
+        <div class="info-card-label">Education</div>
+        <div class="info-card-val">Int. M.Tech — Geophysical Technology</div>
+        <div class="info-card-sub">IIT Roorkee · Nov 2021 – May 2026</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Focus areas</div>
+        <div class="info-card-val">Recommender Systems · NLP · LLMs · Ranking · NLP · Statistical ML</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-about">
+    <div class="home-about-grid">
+      <div class="home-about-label">About me</div>
+      <div class="home-about-text">
+        <p>Hello! I'm Sudhanva Savyasachi S, a data scientist with a strong mathematical foundation in AI, Machine Learning, and Deep Learning.</p>
+        <p>My core interests lie in <strong>Machine Learning, Large Language Models, Recommender Systems,</strong> NLP and Statistical Analysis.</p>
+        <p>I was a <strong>National Finalist (Top 3)</strong> in the Meesho DICE Data Science Challenge 2025. I also placed in the <strong>Top 25</strong> in the Shell AI Hackathon among 5000+ teams and cleared <strong>GATE 2026</strong> in Data Science &amp; AI (AIR 296).</p>
+        <p>I enjoy diving deep into EDA, model interpretability, and reading ML research papers not just for results but for the architectural decisions that drive them. Beyond ML, I lift weights regularly, play cricket (badly, but enthusiastically), follow a vegan lifestyle, advocate for animal rights, and am a proud Sanatani.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-courses">
+    <div class="home-courses-inner">
+      <div class="courses-title">Courses &amp; Self-study</div>
+      <div class="courses-grid">
+        <div class="course-card"><div class="course-num">01</div><div><div class="course-name">CS-229 Machine Learning</div><div class="course-platform">Andrew Ng · Stanford Online</div></div></div>
+        <div class="course-card"><div class="course-num">02</div><div><div class="course-name">CS-230 Deep Learning</div><div class="course-platform">Andrew Ng · Stanford Online</div></div></div>
+        <div class="course-card"><div class="course-num">03</div><div><div class="course-name">MIT 18.06 Linear Algebra</div><div class="course-platform">Gilbert Strang · MIT OpenCourseWare</div></div></div>
+        <div class="course-card"><div class="course-num">04</div><div><div class="course-name">CS-224N NLP with Deep Learning</div><div class="course-platform">Stanford Online</div></div></div>
+        <div class="course-card"><div class="course-num">05</div><div><div class="course-name">Reinforcement Learning from Scratch</div><div class="course-platform">Vizuara</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-skills-strip">
+    <div class="home-skills-strip-inner">
+      <div class="skill-row"><span class="skill-row-label">Languages</span><span class="tag hi">Python</span><span class="tag hi">SQL</span><span class="tag">C++</span></div>
+      <div class="skill-row"><span class="skill-row-label">ML / DL</span><span class="tag hi">Recommender Systems</span><span class="tag hi">LLMs</span><span class="tag hi">RAG</span><span class="tag hi">Reinforcement Learning</span><span class="tag">NLP</span><span class="tag">Classical ML</span><span class="tag">Linear Algebra</span><span class="tag">Probability &amp; Statistics</span></div>
+      <div class="skill-row"><span class="skill-row-label">Libraries</span><span class="tag">PyTorch</span><span class="tag">Scikit-learn</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Optuna</span><span class="tag">HuggingFace</span><span class="tag">Statsmodels</span><span class="tag">FAISS</span></div>
+      <div class="skill-row"><span class="skill-row-label">Languages spoken</span><span class="tag">English</span><span class="tag">Hindi</span><span class="tag">Kannada</span><span class="tag">Tamil</span><span class="tag">Telugu</span></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>© 2026 Sudhanva Savyasachi S · IIT Roorkee</p>
+    <p>sudhanvaiitr@gmail.com</p>
+  </footer>
+</div>
+
+<!-- ══════════════ PROJECTS ══════════════ -->
+<div class="page" id="page-projects">
+  <div class="wrap">
+    <div class="page-header reveal">
+      <div class="page-eyebrow">// 15 projects</div>
+      <h1 class="page-title">Projects</h1>
+    </div>
+    <div class="projects-filter reveal">
+      <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProjects('recsys', this)">Recommender Systems</button>
+      <button class="filter-btn" onclick="filterProjects('nlp', this)">NLP / LLM</button>
+      <button class="filter-btn" onclick="filterProjects('ml', this)">ML</button>
+      <button class="filter-btn" onclick="filterProjects('cv', this)">Computer Vision</button>
+      <button class="filter-btn" onclick="filterProjects('geophysics', this)">Geophysics</button>
+    </div>
+    <div class="projects-grid">
+
+      <a href="https://github.com/Sudhanva24/Product_Length_Predictor" target="_blank" class="proj-card reveal" data-cat="ml">
+        <div class="proj-tags-row"><span class="proj-cat">ML</span><span class="proj-tech-tag">Sentence Transformers</span><span class="proj-tech-tag">FAISS</span><span class="proj-tech-tag">LightGBM</span></div>
+        <div class="proj-name">Product Length Predictor</div>
+        <div class="proj-desc">Regression over 2.2M Amazon listings. EDA showed near-zero correlation between surface text and target — designed a 2-stage KNN retrieval pipeline with multilingual Sentence Transformers (MiniLM + E5) + GPU FAISS to generate 100 neighbour lengths as meta-features. LightGBM meta-model with 5-fold CV achieved <strong>MAPE of 11.57%</strong> on a 10K test set.</div>
+        <div class="proj-date">March 2026</div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/Product_entity_extracter" target="_blank" class="proj-card reveal" data-cat="cv">
+        <div class="proj-tags-row"><span class="proj-cat">Computer Vision</span><span class="proj-tech-tag">Qwen2-VL</span><span class="proj-tech-tag">QLoRA</span><span class="proj-tech-tag">Multimodal</span></div>
+        <div class="proj-name">Product Entity Extraction from Images</div>
+        <div class="proj-desc">Extracted 8 physical attributes (weight, dimensions, voltage, etc.) directly from Amazon product images. Fine-tuned Qwen2-VL-2B using QLoRA — training only <strong>1.2% of total parameters</strong> — achieving an F1 of 0.74 on strict exact-match scoring across 1,996 test samples.</div>
+        <div class="proj-date">February 2026</div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/Causal-Knowledge-Graph-Synthesis-for-Interpretable-Multi-Hop-Reasoning-RAG" target="_blank" class="proj-card reveal" data-cat="nlp">
+        <div class="proj-tags-row"><span class="proj-cat">NLP · RAG</span><span class="proj-tech-tag">Llama-3.3-70B</span><span class="proj-tech-tag">Knowledge Graph</span><span class="proj-tech-tag">SARG</span></div>
+        <div class="proj-name">Causal Knowledge Graph Synthesis for Multi-Hop Reasoning</div>
+        <div class="proj-desc">Post-retrieval framework using SARG logic to materialize local knowledge graphs from top-10 retrieved chunks, extracting causal triples to resolve implicit reasoning bottlenecks. Engineered a 2–3 hop reasoning engine via Llama-3.3-70B and Chain-of-Exploration with a <strong>0.85 similarity threshold</strong> for entity resolution.</div>
+        <div class="proj-date">January 2026</div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/house-price-predictor" target="_blank" class="proj-card reveal" data-cat="ml">
+        <div class="proj-tags-row"><span class="proj-cat">ML · Multimodal</span><span class="proj-tech-tag">DINOv2</span><span class="proj-tech-tag">CatBoost</span><span class="proj-tech-tag">K-Means</span></div>
+        <div class="proj-name">Satellite Imagery-Based Property Evaluation</div>
+        <div class="proj-desc">Multimodal pipeline using DINOv2 to extract 768-dimensional visual embeddings from satellite imagery for property valuation. Synthesized embeddings via CatBoost's native embedding handling and K-Means Geo-Clustering across 21 structured features — boosting <strong>R² from 0.87 to 0.92</strong>.</div>
+        <div class="proj-date">December 2025</div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/Amex_Decision_Science_Hackathon" target="_blank" class="proj-card reveal" data-cat="recsys">
+        <div class="proj-tags-row"><span class="proj-cat">Recommender Systems</span><span class="proj-tech-tag">LambdaMART</span><span class="proj-tech-tag">CatBoost</span></div>
+        <div class="proj-name">Offer Ranking System</div>
+        <div class="proj-desc">Customer offer ranking validated on 200K+ interactions from a 500K dataset, directly optimising click-through probability. Consolidated 150+ multi-hot categorical columns, added 3 sequential features. CatBoostRanker with LambdaMART objective boosted <strong>MAP@7 by 47%</strong> (0.44 → 0.65).</div>
+        <div class="proj-date">July 2025</div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/Retail-Recommender-System" target="_blank" class="proj-card reveal" data-cat="recsys">
+        <div class="proj-tags-row"><span class="proj-cat">Recommender Systems</span><span class="proj-tech-tag">Collaborative Filtering</span><span class="proj-tech-tag">Content-Based</span></div>
+        <div class="proj-name">Retail Recommender System</div>
+        <div class="proj-desc">End-to-end recommendation pipeline for retail, covering retrieval and ranking stages with collaborative and content-based filtering approaches.</div>
+        <div class="proj-date"></div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/Speech_Sentiment_cllassifier" target="_blank" class="proj-card reveal" data-cat="nlp">
+        <div class="proj-tags-row"><span class="proj-cat">NLP</span><span class="proj-tech-tag">Audio</span><span class="proj-tech-tag">Multimodal</span></div>
+        <div class="proj-name">Speech Sentiment Classifier</div>
+        <div class="proj-desc">Multimodal sentiment classification from speech signals combining acoustic and linguistic features.</div>
+        <div class="proj-date"></div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/Customer_Churn" target="_blank" class="proj-card reveal" data-cat="ml">
+        <div class="proj-tags-row"><span class="proj-cat">ML</span><span class="proj-tech-tag">Classification</span><span class="proj-tech-tag">E-commerce</span></div>
+        <div class="proj-name">E-commerce Churn Predictor</div>
+        <div class="proj-desc">Customer churn prediction for e-commerce using behavioural and transactional signals.</div>
+        <div class="proj-date"></div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/Credit-Card-Default" target="_blank" class="proj-card reveal" data-cat="ml">
+        <div class="proj-tags-row"><span class="proj-cat">ML</span><span class="proj-tech-tag">Risk Modeling</span></div>
+        <div class="proj-name">Credit Card Default Prediction</div>
+        <div class="proj-desc">Risk scoring model for credit card default using financial and behavioural features.</div>
+        <div class="proj-date"></div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/Flight-Delay" target="_blank" class="proj-card reveal" data-cat="ml">
+        <div class="proj-tags-row"><span class="proj-cat">ML</span><span class="proj-tech-tag">Prediction</span></div>
+        <div class="proj-name">Flight Delay Predictor</div>
+        <div class="proj-desc">Predictive model for flight delays using historical patterns and operational features.</div>
+        <div class="proj-date"></div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/Show-Attend-Tell" target="_blank" class="proj-card reveal" data-cat="cv">
+        <div class="proj-tags-row"><span class="proj-cat">Computer Vision</span><span class="proj-tech-tag">Attention</span><span class="proj-tech-tag">Captioning</span></div>
+        <div class="proj-name">Show, Attend and Tell</div>
+        <div class="proj-desc">Implementation of the visual attention-based image captioning model from the original paper.</div>
+        <div class="proj-date"></div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/Phishing_Email_Detection" target="_blank" class="proj-card reveal" data-cat="nlp">
+        <div class="proj-tags-row"><span class="proj-cat">NLP</span><span class="proj-tech-tag">Security</span></div>
+        <div class="proj-name">Phishing Email Detection</div>
+        <div class="proj-desc">Text-based classifier for identifying phishing emails using NLP feature engineering.</div>
+        <div class="proj-date"></div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/Earthquake_vs_Noise" target="_blank" class="proj-card reveal" data-cat="geophysics">
+        <div class="proj-tags-row"><span class="proj-cat">Geophysics</span><span class="proj-tech-tag">Signal Processing</span></div>
+        <div class="proj-name">Earthquake vs Blast Classifier</div>
+        <div class="proj-desc">Seismic signal classification distinguishing natural earthquakes from industrial blasts using geophysical signal processing.</div>
+        <div class="proj-date"></div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/Dynamic-Pricing" target="_blank" class="proj-card reveal" data-cat="ml">
+        <div class="proj-tags-row"><span class="proj-cat">ML</span><span class="proj-tech-tag">Optimization</span></div>
+        <div class="proj-name">Dynamic Pricing System</div>
+        <div class="proj-desc">Demand-driven pricing engine using reinforcement learning and market signal modelling.</div>
+        <div class="proj-date"></div>
+      </a>
+
+      <a href="https://github.com/Sudhanva24/Ride-Duration-Prediction" target="_blank" class="proj-card reveal" data-cat="ml">
+        <div class="proj-tags-row"><span class="proj-cat">ML</span><span class="proj-tech-tag">Regression</span><span class="proj-tech-tag">Mobility</span></div>
+        <div class="proj-name">Ride Duration Prediction</div>
+        <div class="proj-desc">Trip duration estimation using spatial, temporal, and traffic features.</div>
+        <div class="proj-date"></div>
+      </a>
+
+    </div>
+  </div>
+  <footer class="site-footer"><p>© 2026 Sudhanva Savyasachi S</p><p>sudhanvaiitr@gmail.com</p></footer>
+</div>
+
+<!-- ══════════════ BLOGS ══════════════ -->
+<div class="page" id="page-blogs">
+  <div class="wrap">
+    <div class="page-header reveal">
+      <div class="page-eyebrow">// Writing &amp; Posts</div>
+      <h1 class="page-title">Blogs</h1>
+    </div>
+    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:2rem;font-family:var(--mono);">Writing on Medium — ML paper deep-dives, algorithm breakdowns, and things I'm learning.</p>
+    <div class="blogs-grid">
+      <a href="https://sudhanvaiitr.medium.com/matrix-factorisation-part-3-f79870b92e22" target="_blank" class="blog-card reveal"><div class="blog-platform">Medium · Series</div><div class="blog-title">Matrix Factorisation — Part 3</div><div class="blog-desc">Third part of the matrix factorisation deep-dive series.</div></a>
+      <a href="https://sudhanvaiitr.medium.com/matrix-factorisation-part-2-1a27a19bb76b" target="_blank" class="blog-card reveal"><div class="blog-platform">Medium · Series</div><div class="blog-title">Matrix Factorisation — Part 2</div><div class="blog-desc">Continuing the matrix factorisation series.</div></a>
+      <a href="https://sudhanvaiitr.medium.com/matrix-factorisation-part-1-261dfc17b6a8" target="_blank" class="blog-card reveal"><div class="blog-platform">Medium · Series</div><div class="blog-title">Matrix Factorisation — Part 1</div><div class="blog-desc">First part of the matrix factorisation series — foundations and intuition.</div></a>
+      <a href="https://sudhanvaiitr.medium.com/variational-autoencoders-00c19b940089" target="_blank" class="blog-card reveal"><div class="blog-platform">Medium</div><div class="blog-title">Variational Autoencoders</div><div class="blog-desc">A deep-dive into VAEs — the math, the architecture, and the intuition.</div></a>
+      <a href="https://sudhanvaiitr.medium.com/catboost-unlocked-ff638ad36603" target="_blank" class="blog-card reveal"><div class="blog-platform">Medium</div><div class="blog-title">CatBoost Unlocked</div><div class="blog-desc">How CatBoost handles categorical features and why it works so well in practice.</div></a>
+      <a href="https://sudhanvaiitr.medium.com/show-attend-and-tell-c0c7dc5467ed" target="_blank" class="blog-card reveal"><div class="blog-platform">Medium</div><div class="blog-title">Show, Attend and Tell</div><div class="blog-desc">Breaking down the attention-based image captioning paper.</div></a>
+      <a href="https://sudhanvaiitr.medium.com/statistical-significance-tests-in-nlp-313ad69cc57a" target="_blank" class="blog-card reveal"><div class="blog-platform">Medium</div><div class="blog-title">Statistical Significance Tests in NLP</div><div class="blog-desc">Why significance testing matters in NLP evaluation and how to do it right.</div></a>
+      <a href="https://sudhanvaiitr.medium.com/kernel-methods-9fe6e3eb0cc2" target="_blank" class="blog-card reveal"><div class="blog-platform">Medium</div><div class="blog-title">Kernel Methods</div><div class="blog-desc">The kernel trick, RKHS, and how kernels extend linear methods to non-linear spaces.</div></a>
+      <a href="https://sudhanvaiitr.medium.com/independent-component-analysis-ica-24e841181505" target="_blank" class="blog-card reveal"><div class="blog-platform">Medium</div><div class="blog-title">Independent Component Analysis (ICA)</div><div class="blog-desc">Separating mixed signals — the math and intuition behind ICA.</div></a>
+      <a href="https://sudhanvaiitr.medium.com/mixture-of-gaussians-688917016e78" target="_blank" class="blog-card reveal"><div class="blog-platform">Medium</div><div class="blog-title">Mixture of Gaussians</div><div class="blog-desc">GMMs, the EM algorithm, and soft clustering explained from first principles.</div></a>
+    </div>
+  </div>
+  <footer class="site-footer"><p>© 2026 Sudhanva Savyasachi S</p><p><a href="https://medium.com/@sudhanvaiitr" target="_blank" style="color:var(--muted);text-decoration:none;">medium.com/@sudhanvaiitr</a></p></footer>
+</div>
+
+<!-- ══════════════ CERTIFICATIONS ══════════════ -->
+<div class="page" id="page-certifications">
+  <div class="wrap">
+    <div class="page-header reveal">
+      <div class="page-eyebrow">// Credentials</div>
+      <h1 class="page-title">Certifications</h1>
+    </div>
+    <div class="certs-grid">
+      <a href="https://coursera.org/share/316940a3989d152b0a6a16bf5153f82a" target="_blank" class="cert-card reveal"><div class="cert-icon">✦</div><div class="cert-name">Recommender Systems</div><div class="cert-issuer">Google Cloud · Coursera</div><div class="cert-link-label">View Certificate ↗</div></a>
+      <a href="https://coursera.org/share/269f4876b85dd5bbba81993625ace079" target="_blank" class="cert-card reveal"><div class="cert-icon">✦</div><div class="cert-name">Natural Language Processing Specialization</div><div class="cert-issuer">DeepLearning.AI · Coursera</div><div class="cert-link-label">View Certificate ↗</div></a>
+      <a href="https://coursera.org/share/776c200a69d42d929e34d80cc9c722e9" target="_blank" class="cert-card reveal"><div class="cert-icon">✦</div><div class="cert-name">Deep Learning Specialization</div><div class="cert-issuer">DeepLearning.AI · Coursera</div><div class="cert-link-label">View Certificate ↗</div></a>
+      <a href="https://coursera.org/share/ff4254d1cfb79efc0316370b949208fa" target="_blank" class="cert-card reveal"><div class="cert-icon">✦</div><div class="cert-name">Machine Learning Specialization</div><div class="cert-issuer">DeepLearning.AI · Coursera</div><div class="cert-link-label">View Certificate ↗</div></a>
+      <a href="https://coursera.org/share/26c0471c1b5b43cd4e1ce6e0e9522e9a" target="_blank" class="cert-card reveal"><div class="cert-icon">✦</div><div class="cert-name">Probability and Statistics</div><div class="cert-issuer">Coursera</div><div class="cert-link-label">View Certificate ↗</div></a>
+    </div>
+  </div>
+  <footer class="site-footer"><p>© 2026 Sudhanva Savyasachi S</p><p>sudhanvaiitr@gmail.com</p></footer>
+</div>
+
+<!-- ══════════════ BOOKS ══════════════ -->
+<div class="page" id="page-books">
+  <div class="wrap">
+    <div class="page-header reveal">
+      <div class="page-eyebrow">// Reading List &amp; Reviews</div>
+      <h1 class="page-title">Books</h1>
+    </div>
+    <div class="books-page-note reveal">
+      <span>My honest reviews of ML, stats, and math books I've read.</span>
+      <div class="info-btn">i<div class="info-tooltip">I have completed more than 60% of each of these books</div></div>
+    </div>
+
+    <div class="books-category reveal">
+      <div class="books-category-title">01 · Foundations — Math &amp; Statistics</div>
+      <div class="books-grid">
+        <div class="book-card"><div class="book-title">Linear Algebra</div><div class="book-author">Gilbert Strang</div><div class="book-stars"><span class="stars">★★★★★</span><span class="stars-num">5 / 5</span></div><div class="book-review">The book that finally made matrices and all their operations just <strong>click</strong>. Strang's geometric intuition is unmatched — if you want linear algebra to feel alive rather than mechanical, this is it.</div></div>
+        <div class="book-card"><div class="book-title">Probability and Statistics for Data Science</div><div class="book-author">Stanley H. Chan</div><div class="book-stars"><span class="stars">★★★★☆</span><span class="stars-num">4 / 5</span></div><div class="book-review">I haven't found <strong>clearer conceptual explanations</strong> of core statistical concepts anywhere else. The only drawback: few questions and they feel quite derivation-heavy rather than varied.</div></div>
+        <div class="book-card"><div class="book-title">Introduction to Probability (Stats 110)</div><div class="book-author">Joseph K. Blitzstein · Harvard</div><div class="book-stars"><span class="stars">★★★★★</span><span class="stars-num">5 / 5</span></div><div class="book-review">The rigorous end-of-chapter questions are the <strong>real treasure</strong>. Those exercises gave me a deep, practical grip on concepts like expected value. Genuinely one of the best probability resources in existence.</div></div>
+      </div>
+    </div>
+
+    <div class="books-category reveal">
+      <div class="books-category-title">02 · Core Machine Learning</div>
+      <div class="books-grid">
+        <div class="book-card"><div class="book-title">Introduction to Statistical Learning</div><div class="book-author">James, Witten, Hastie, Tibshirani</div><div class="book-stars"><span class="stars">★★★★☆</span><span class="stars-num">4 / 5</span></div><div class="book-review">The perfect bridge — smooth and intuitive transition from foundational statistics into ML. Some concepts aren't covered in depth (boosting trees largely skipped) but it does full justice to its name.</div></div>
+        <div class="book-card"><div class="book-title">CS229 Lecture Notes</div><div class="book-author">Andrew Ng · Stanford</div><div class="book-stars"><span class="stars">★★★★☆</span><span class="stars-num">4 / 5</span></div><div class="book-review">Where my ML journey truly began. My only gripe: sometimes the notes skip intuition and jump straight to equations. I prefer <strong>both intuition and math side by side</strong>.</div></div>
+        <div class="book-card"><div class="book-title">Pattern Recognition and Machine Learning</div><div class="book-author">Christopher M. Bishop</div><div class="book-stars"><span class="stars">★★★★★</span><span class="stars-num">5 / 5</span></div><div class="book-review">A warning: <strong>challenging and mathematically dense</strong>. But worth every bit of effort for its thoroughness. Bishop also includes Bayesian equivalents of most techniques — a perspective most other books ignore entirely.</div></div>
+      </div>
+    </div>
+
+    <div class="books-category reveal">
+      <div class="books-category-title">03 · Interview Prep &amp; Specialization</div>
+      <div class="books-grid">
+        <div class="book-card"><div class="book-title">Ace the Data Science Interview</div><div class="book-author">Nick Singh</div><div class="book-stars"><span class="stars">★★★★☆</span><span class="stars-num">4 / 5</span></div><div class="book-review">The most <strong>effective and comprehensive</strong> interview prep resource I've found — covers the full spectrum including case studies and product sense. Docked one star: not updated in a while, so no DL or LLM-based questions.</div></div>
+        <div class="book-card"><div class="book-title">Decoding ML Interviews</div><div class="book-author">Karun Thankachan &amp; Nirmal Budhathoki</div><div class="book-stars"><span class="stars">★★★★☆</span><span class="stars-num">4 / 5</span></div><div class="book-review">Packed with <strong>out-of-the-box techniques</strong> — the section on debiasing using adversarial learning was a personal favourite. Some regulation-heavy sections felt unnecessary, but overall excellent.</div></div>
+        <div class="book-card"><div class="book-title">A Practical Guide to Quantitative Finance Interviews</div><div class="book-author">Xinfeng Zhou · (the green book)</div><div class="book-stars"><span class="stars">★★★★★</span><span class="stars-num">5 / 5</span></div><div class="book-review">Only focused on the three chapters most relevant to DS interviews — but the quality in just those sections was <strong>legendary</strong>. Dense, rigorous, and worth every page.</div></div>
+      </div>
+    </div>
+
+    <div class="books-category reveal">
+      <div class="books-category-title">04 · Large Language Models</div>
+      <div class="books-grid">
+        <div class="book-card"><div class="book-title">Hands-On Large Language Models</div><div class="book-author">Jay Alammar</div><div class="book-stars"><span class="stars">★★★★½</span><span class="stars-num">4.5 / 5</span></div><div class="book-review">A really solid and <strong>accessible starting point</strong> for anyone entering the world of LLMs. Some topics felt skimmed, but it stays loyal to its name and intentions — exactly what it promises to be.</div></div>
+        <div class="book-card"><div class="book-title">Introduction to Large Language Models</div><div class="book-author">Tanmoy Chakraborty</div><div class="book-stars"><span class="stars">★★½☆☆</span><span class="stars-num">2.5 / 5</span></div><div class="book-review">Reads like an <strong>AI-generated documentary</strong> — no real voice or depth. The 2.5 stars is purely for the orderly list of topics, which at least helped me study sequentially.</div></div>
+      </div>
+    </div>
+
+    <div class="books-category reveal">
+      <div class="books-category-title">05 · Reinforcement Learning</div>
+      <div class="books-grid">
+        <div class="book-card"><div class="book-title">Reinforcement Learning: An Introduction</div><div class="book-author">Richard S. Sutton &amp; Andrew G. Barto</div><div class="book-stars"><span class="stars">★★★★★</span><span class="stars-num">5 / 5</span></div><div class="book-review">Read sequentially chapter by chapter, this book made RL <strong>finally make sense</strong>. RL otherwise feels abstract and hard to connect to real life — Sutton &amp; Barto build intuition progressively in a way no other resource has for me.</div></div>
+      </div>
+    </div>
+
+  </div>
+  <footer class="site-footer"><p>© 2026 Sudhanva Savyasachi S</p><p>sudhanvaiitr@gmail.com</p></footer>
+</div>
+
+<!-- ══════════════ RESUME ══════════════ -->
+<div class="page" id="page-resume">
+  <div class="wrap">
+    <div class="page-header reveal">
+      <div class="page-eyebrow">// Links &amp; Resume</div>
+      <h1 class="page-title">Resume</h1>
+    </div>
+    <div class="resume-layout">
+      <div class="resume-left reveal">
+        <p class="resume-bio"> My interests sit at the intersection of recommender systems, LLMs, NLP and applied statistics.</p>
+        <a href="https://drive.google.com/file/d/1iDCJqAMqvj9HUD7E_3mjsTeAptJE9RM7/view?usp=sharing" target="_blank" class="resume-download">↓ &nbsp;Download Resume (PDF)</a>
+        <div class="resume-section-title">Achievements</div>
+        <div class="ach-list">
+          <div class="ach-item"><div class="ach-badge">Top 3</div><div class="ach-text"><strong>Meesho DICE Challenge 2025</strong> — National Finalist, Data Science Track</div></div>
+          <div class="ach-item"><div class="ach-badge">AIR 296</div><div class="ach-text"><strong>GATE 2026</strong> Data Science &amp; Artificial Intelligence</div></div>
+          <div class="ach-item"><div class="ach-badge">Top 25</div><div class="ach-text"><strong>Shell AI Hackathon</strong> — Top 25 out of 1500+ competing teams worldwide</div></div>
+        </div>
+      </div>
+      <div class="resume-right reveal">
+        <div class="resume-section-title" style="margin-top:0;">Connect</div>
+        <a href="https://www.linkedin.com/in/sudhanva-savyasachi-s-996b05237/" target="_blank" class="contact-link-card"><span class="clc-icon">in</span><span class="clc-text">LinkedIn — Sudhanva Savyasachi S</span><span class="clc-arrow">↗</span></a>
+        <a href="https://github.com/Sudhanva24" target="_blank" class="contact-link-card"><span class="clc-icon">{}</span><span class="clc-text">GitHub — Sudhanva24</span><span class="clc-arrow">↗</span></a>
+        <a href="https://medium.com/@sudhanvaiitr" target="_blank" class="contact-link-card"><span class="clc-icon">M</span><span class="clc-text">Medium — @sudhanvaiitr</span><span class="clc-arrow">↗</span></a>
+        <a href="https://x.com/Sudhanva2424" target="_blank" class="contact-link-card"><span class="clc-icon">𝕏</span><span class="clc-text">X / Twitter — @Sudhanva2424</span><span class="clc-arrow">↗</span></a>
+        <a href="mailto:sudhanvaiitr@gmail.com" class="contact-link-card"><span class="clc-icon">@</span><span class="clc-text">sudhanvaiitr@gmail.com</span><span class="clc-arrow">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <footer class="site-footer"><p>© 2026 Sudhanva Savyasachi S</p><p>sudhanvaiitr@gmail.com</p></footer>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab, .mobile-nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-tab, .mobile-nav-tab').forEach(t => {
+    if (t.textContent.trim().toLowerCase() === id) t.classList.add('active');
+  });
+  window.scrollTo(0, 0);
+  triggerReveal();
+}
+function toggleMobileNav() { document.getElementById('mobileNav').classList.toggle('open'); }
+function filterProjects(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.proj-card').forEach(card => {
+    card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
+  });
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 60); });
+}, { threshold: 0.08 });
+function triggerReveal() {
+  setTimeout(() => { document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el)); }, 50);
+}
+triggerReveal();
+</script>
+</body>
+</html>
